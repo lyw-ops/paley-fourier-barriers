@@ -2,7 +2,7 @@
 
 **Yuwei Lyu** · Working draft · 22 December 2026
 
-[Read the paper](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Provenance and review scope](PROVENANCE.md) · [Citation](CITATION.cff) · [License](#license)
+[Read the paper](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Provenance and review scope](PROVENANCE.md) · [How to cite](#how-to-cite) · [License](#license)
 
 How many pairs of multiplicative characters does it take to improve the elementary upper bound on the Lovász theta number of the complement of a Paley neighborhood? A fixed fractional saving requires **at least a constant times $\sqrt q$ character pairs**, even when the characters have arbitrary order and change with the field.
 
@@ -50,8 +50,24 @@ make check
 
 AI systems contributed to the mathematics, preliminary review and writing. Human review is pending. The [provenance note](PROVENANCE.md) describes what was checked.
 
+## How to cite
+
+Yuwei Lyu. *Sparsity Barriers for Fourier Certificates of Localized Paley Graphs*. [Working draft, 22 December 2026](https://github.com/lyw-ops/paley-fourier-barriers/blob/3f6c2d2a91e572b2c69e618ad76729ddccaae89e/paper/main.pdf).
+
+[BibTeX](CITATION.bib) · [Citation metadata](CITATION.cff)
+
+```bibtex
+@unpublished{lyu2026fourier,
+  author = {Lyu, Yuwei},
+  title = {Sparsity Barriers for {Fourier} Certificates of Localized {Paley} Graphs},
+  year = {2026},
+  note = {Working draft, 22 December},
+  url = {https://github.com/lyw-ops/paley-fourier-barriers/blob/3f6c2d2a91e572b2c69e618ad76729ddccaae89e/paper/main.pdf}
+}
+```
+
 ## License
 
 © 2026 Yuwei Lyu. The [paper](paper/main.pdf) and its [LaTeX source](paper/main.tex) are licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). The code, including the [Makefile](Makefile), is licensed under the [MIT License](LICENSE). Third-party material retains its own terms.
 
-See [LICENSE](LICENSE) for the scope of each license and [CITATION.cff](CITATION.cff) for the suggested citation.
+See [LICENSE](LICENSE) for the scope of each license.
