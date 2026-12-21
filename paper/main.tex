@@ -1,0 +1,790 @@
+% SPDX-License-Identifier: CC-BY-4.0
+% Build from the repository root with make pdf.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[osf,largesc]{newpxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newpxmath}
+\usepackage{microtype}
+\usepackage[hmargin=30mm,top=27mm,bottom=26mm,headheight=15pt,headsep=9mm]{geometry}
+\usepackage{fancyhdr,xcolor}
+\definecolor{ink}{HTML}{184B64}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Sparsity Barriers for Fourier Certificates of Localized Paley Graphs},
+ pdfauthor={Yuwei Lyu},pdfsubject={Working draft, 22 December 2026}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Fourier certificates for localized Paley graphs}}
+\fancyhead[R]{\small\color{ink}\textsc{Working draft}\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\raggedbottom
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1em}
+\clubpenalty=8500
+\widowpenalty=8500
+\displaywidowpenalty=8500
+
+\newtheorem{thm}{Theorem}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\F}{\mathbb F_q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\X}{\mathcal X}
+\newcommand{\G}{\mathcal G}
+\newcommand{\T}{\mathbb T}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dmin}{d_q^{\mathrm{pair}}}
+\newcommand{\MK}{M_K^{\mathrm{pair}}}
+\newcommand{\Eg}{\E_{\G}}
+\newcommand{\Eh}{\E_{\T}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Real}{Re}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries Sparsity Barriers for Fourier Certificates\\[3pt]
+of Localized Paley Graphs\par}
+\medskip
+{\large Yuwei Lyu\par}
+\smallskip
+{\small\color{ink}\textsc{Working draft}\quad 22 December 2026}
+\end{center}
+
+\begin{abstract}
+A positive definite function on the nonzero squares of $\mathbb F_q$
+can certify an upper bound on the Lov\'asz theta number of the complement
+of a Paley neighborhood. We ask how many products $A(x)B(1-x)$ of
+multiplicative characters are needed to improve the elementary bound
+$\sqrt q-1$ by a fixed fraction. We prove that every such certificate
+requires $\Omega(\sqrt q)$ terms, with a constant depending only on the
+fraction. We count the shortest complex representation on the allowed
+set of ratios, permitting signed weights and characters of arbitrary order.
+The proof expresses Fourier coefficients through ratios of Gauss sums.
+A nonnegative trigonometric polynomial isolates one ratio, while a count
+of directed triangles controls the third moment. Katz's estimate for at
+most six distinct twists suffices uniformly over prime powers
+$q\equiv1\pmod4$.
+\end{abstract}
+
+\section{The certificate and its cost}\label{sec:intro}
+
+Let $q\equiv1\pmod4$ be an odd prime power, and let $\chi$ be the
+quadratic character of $\F$. In the Paley graph $P_q$, two vertices
+$a,b\in\F$ are adjacent if $\chi(a-b)=1$. The neighborhood of zero
+induces a graph $L_q$ on the nonzero squares. Write
+\[
+ Q=(\F^\times)^2,\qquad n=|Q|=\frac{q-1}{2},\qquad
+ t=\sqrt q,\qquad H=\frac{t+1}{2}.
+\]
+Translation places any nonempty clique through zero, so
+$\omega(P_q)\le 1+\vartheta(\overline{L_q})$. For prime $p$, Conjecture~26
+in \cite{Random} asks whether $\vartheta(\overline{L_p})/\sqrt{(p-1)/2}$
+tends to one. A natural first step would be to save a fixed fraction
+of the elementary upper bound $\sqrt p-1$. We study how complicated a
+Fourier certificate for such a saving must be.
+
+\subsection{Rows on the square subgroup}
+
+For $a,b\in Q$ we have $\chi(a-b)=\chi(1-b/a)$. Put
+\[
+ D_\pm=\{x\in Q:\chi(1-x)=\pm1\}.
+\]
+Both sets are invariant under inversion since $\chi(-1)=1$.
+For a function $f$ on $Q$ define
+\[
+ \widehat f(\eta)=\sum_{x\in Q}f(x)\eta(x)
+ \quad(\eta\in\widehat Q),\qquad
+ F(f)=\sum_{x\in Q} f(x)=\widehat f(\one).
+\]
+A \emph{minus row} is a real function $f$ with $f(x^{-1})=f(x)$,
+$f(1)=1$ and support in $\{1\}\cup D_-$. A plus row has the analogous
+support in $\{1\}\cup D_+$. A row is \emph{feasible} if
+$\widehat f(\eta)\ge0$ at every frequency. Its mass is $F(f)$.
+The values of the row may have either sign.
+
+The maxima of the mass on the minus and plus sides are, respectively,
+$\vartheta(L_q)$ and $\vartheta(\overline{L_q})$. To see this, use the
+ordinary theta program, which maximizes the sum of the entries of a
+real positive semidefinite matrix of trace one with zeros on the edges
+\cite{Lovasz}. For a nonempty clique $C$, the matrix
+$\ind_C\ind_C^{\mathsf T}/|C|$ is feasible for the complement and has
+objective $|C|$.
+Averaging over multiplication by $Q$ preserves both feasibility and the
+objective. The resulting matrix has entries $f(b/a)/n$ with the stated
+normalization and symmetry. Its eigenvectors are the characters $\eta$
+with eigenvalues $\widehat f(\eta)/n$, and its entries sum to $F(f)$.
+Conversely each feasible row gives such a matrix. This is the circulant
+linear program of Magsino, Mixon and Parshall \cite[Proposition~2]{MMP}.
+
+For any feasible plus row $u$ and minus row $f$, orthogonality gives
+\begin{equation}\label{eq:duality}
+ F(u)F(f)\le\sum_{\eta\in\widehat Q}\widehat u(\eta)\widehat f(\eta)
+ =n\sum_{x\in Q}u(x)f(x^{-1})=n.
+\end{equation}
+The last equality uses the disjoint supports away from $1$. Thus a minus
+row of positive mass certifies $\vartheta(\overline{L_q})\le n/F(f)$.
+A constant weight on $D_-$ gives mass $H$ and certificate $n/H=t-1$.
+We call $H$ the Hoffman benchmark throughout. It comes from a uniform
+spectral estimate, and optimizing the constant weight separately at each
+field can give a different value.
+
+\subsection{Minimum pair support}
+
+Let $\X=\widehat{\F^\times}$. Extend every character, including the
+trivial character $\one$, by zero at zero. Write a minus row as
+\begin{equation}\label{eq:row}
+ f=\delta_1+t^{-1}\ind_{D_-}w,\qquad
+ w(x)=\sum_{j=1}^K a_j A_j(x)B_j(1-x)\quad(x\in D_-).
+\end{equation}
+Here $\delta_1$ is the point mass at $1$, $a_j\in\C$, and $A_j,B_j\in\X$.
+Only $w|_{D_-}$ must be real and inversion-even. The choices of characters
+and coefficients may change with $q$ without any restriction on their
+orders or magnitudes.
+
+Define $\dmin(f)$ as the least $K$ in \eqref{eq:row}, including $K=0$
+for $f=\delta_1$. This counts terms before multiplication by $\ind_{D_-}$.
+The minimization is over all representations agreeing with $tf$ on $D_-$,
+with no prescribed extension. Characters of $Q$ span all functions on
+$Q$ and extend to $\F^\times$ by cyclicity, so even taking $B_j=\one$
+always gives some finite representation. Set
+\[
+ \MK(q)=\max\{F(f): f \text{ is a feasible minus row},\
+                  \dmin(f)\le K\}.
+\]
+This maximum exists. Each fixed support gives a closed affine space of
+rows after imposing reality and symmetry. There are finitely many
+supports. Fourier inversion and feasibility give
+$|f(x)|\le n^{-1}\sum_\eta\widehat f(\eta)=f(1)=1$, so the feasible
+union is compact and contains $\delta_1$.
+
+\begin{thm}[Sparsity bound]\label{thm:main}
+For every such $q$ and every integer $1\le K\le t/1000$, put
+\[
+ W(K,t)=\min\{K,\sqrt K+K^2/t\}.
+\]
+Then
+\begin{equation}\label{eq:main}
+ H\le \MK(q)\le H+12000\sqrt{tW(K,t)}
+              \le H+12000\sqrt{Kt}.
+\end{equation}
+\end{thm}
+
+\begin{cor}[Fixed fractional gain]\label{cor:cost}
+For every $\delta>0$ and every feasible minus row,
+\begin{equation}\label{eq:cost}
+ F(f)\ge(1+\delta)H
+ \quad\Longrightarrow\quad
+ \dmin(f)\ge c_\delta\sqrt q,\qquad
+ c_\delta=\min\left\{\frac1{1000},\frac{\delta^2}{4\cdot12000^2}\right\}.
+\end{equation}
+In particular, for $0<\eps<1$ and $t\ge 2/\eps$, any certificate with
+$F(f)>0$ and $n/F(f)\le(1-\eps)t$ requires
+$\dmin(f)\ge c_{\eps/(2(1-\eps))}\sqrt q$.
+\end{cor}
+\begin{proof}
+The hypothesis forces $K=\dmin(f)\ge1$. If $K>t/1000$ the first assertion
+holds immediately. Otherwise $\delta t/2\le\delta H\le12000\sqrt{Kt}$
+by Theorem~\ref{thm:main}. Finally,
+\[
+ \frac{F(f)}H\ge\frac{1-1/t}{1-\eps}
+       \ge 1+\frac{\eps}{2(1-\eps)}.\qedhere
+\]
+\end{proof}
+
+Thus $K=o(t)$ forces $\MK(q)=H+o(t)$ for $K\ge1$. In particular,
+the best upper certificate $n/\MK(q)$ in this class, divided by
+$\sqrt n$, tends to $\sqrt2$. This is a limitation on a class of
+certificates. Because $\MK(q)\le\vartheta(L_q)$, it gives no corresponding
+lower bound on $\vartheta(\overline{L_q})$.
+
+\subsection{Idea of the proof}
+
+One pair can involve a primitive character, so even a short representation
+may generate the entire character group. We keep track of which terms
+actually occur. After multiplying by the indicator in \eqref{eq:row},
+each term yields at most four ratios of Gauss sums. Think of a ratio
+$z_i\overline{z_j}$ as an edge from $i$ to $j$. Several edges may share
+a vertex and the product around a cycle is one.
+
+Two features of this graph drive the proof. First, the coefficient
+responsible for the leading term of the mass also appears on the two
+edges joining $\one$ and $\chi$. A positive test involving just that
+ratio detects it. Second, positivity at the sampled Fourier frequencies
+bounds the sum of the absolute edge coefficients. In the third moment
+the only contributions involving three edges come from triangles after
+reversing one edge. This improves the coefficient bound. The comparison
+of sampled moments with torus integrals uses Katz's estimate
+\cite[Theorem~9.6]{Katz} on at most four coordinates for the basic
+bound and six for the refinement, even when $K$ grows.
+
+\section{Character sums and the benchmark}\label{sec:basic}
+
+Fix a nontrivial additive character $\psi$ of $\F$. For $U,V\in\X$ use
+the unnormalized sums
+\[
+ g(U)=\sum_{x\in\F} U(x)\psi(x),\qquad
+ J(U,V)=\sum_{x\in\F} U(x)V(1-x).
+\]
+We recall the identities, including the exceptional cases, since these
+determine the contribution of the trivial frequency. We have
+$g(\one)=-1$ and $|g(U)|=t$ for $U\ne\one$. Indeed, substituting $x=uy$
+in the squared modulus gives
+\[
+ |g(U)|^2=\sum_{u\ne0}U(u)\sum_{y\ne0}\psi((u-1)y)
+ =(q-1)-\sum_{u\ne0,1}U(u)=q
+ \qquad(U\ne\one).
+\]
+Conjugation and negation give $\overline{g(\chi)}=\chi(-1)g(\chi)$,
+so we retain the sign
+\begin{equation}\label{eq:gamma}
+ \gamma=g(\chi)/t\in\{-1,1\}.
+\end{equation}
+For $UV\ne\one$, group the terms in $g(U)g(V)$ by the sum $x+y$.
+The zero fiber contributes $V(-1)\sum_{x\ne0}(UV)(x)=0$.
+Dividing the arguments by $x+y$ on every other fiber yields
+\begin{equation}\label{eq:jacobi}
+ J(U,V)=g(U)g(V)/g(UV).
+\end{equation}
+In particular $|J(U,V)|=t$ if $U,V,UV$ are all nontrivial.
+The remaining values are
+\begin{align*}
+ J(\one,\one)&=q-2,\\
+ J(U,\one)=J(\one,U)&=-1,\qquad
+ J(U,U^{-1})=-U(-1)\quad (U\ne\one).
+\end{align*}
+The first two evaluations omit the arguments $0,1$. For the last use
+$x\mapsto x/(1-x)$, a bijection from $\F\setminus\{1\}$ to
+$\F\setminus\{-1\}$.
+
+\begin{prop}[Benchmark and square fields]\label{prop:benchmark}
+The row
+\[
+ f_H=\delta_1+\frac{2}{t+1}\ind_{D_-}
+\]
+is feasible, has mass $H$, and has pair support one. If $q=r^2$ for an
+odd prime power $r$, then for every $K\ge1$,
+\[
+ \MK(r^2)=\vartheta(L_{r^2})=(r+1)/2.
+\]
+\end{prop}
+\begin{proof}
+Put $s(x)=\chi(1-x)$ on $Q$. Its Fourier coefficients
+$\lambda_\eta$ are real by inversion symmetry. Each $\eta\in\widehat Q$
+has exactly two lifts $\alpha,\alpha\chi$ to $\F^\times$ since $Q$
+has index two in a cyclic group. Inserting the square indicator gives
+\[
+ \lambda_\eta=\tfrac12\bigl(J(\alpha,\chi)+J(\alpha\chi,\chi)\bigr).
+\]
+At the trivial frequency the two sums are $-1,-1$. At every other
+frequency both have modulus $t$. Since
+$2\ind_{D_-}=1-\delta_1-s$ on $Q$, it follows that $|D_-|=n/2$,
+\[
+ F(f_H)=1+\frac n{t+1}=H,\qquad
+ \widehat f_H(\eta)=\frac{t-\lambda_\eta}{t+1}\ge0
+       \quad(\eta\ne\one).
+\]
+The weight $w=2t/(t+1)$ on $D_-$ uses just $(\one,\one)$.
+
+Now let $q=r^2$. The group $B=\mathbb F_r^\times$ lies in $Q$ since
+it is generated by the $(r+1)$st power of a generator of $\F^\times$.
+For $x\in B\setminus\{1\}$, also $1-x\in B$. Thus $u=\ind_B$ is a plus
+row, with $\widehat u(\eta)=r-1$ if $\eta|_B=\one$ and zero otherwise.
+By \eqref{eq:duality}, every feasible minus row has mass at most
+$n/(r-1)=(r+1)/2$. The row $f_H$ attains this value.
+\end{proof}
+
+\section{From pairs to a polynomial on the torus}\label{sec:edges}
+
+Fix a feasible row and any representation \eqref{eq:row} with
+$1\le K\le t/1000$. In particular $t\ge1000$. We use only necessary
+conditions for feasibility on a common set of frequencies, and evaluate
+the mass at the trivial frequency separately.
+
+\subsection{Quadratic twists and the indicator}
+
+On $D_-$, independently twisting the two characters gives
+\begin{equation}\label{eq:twist}
+ (A\chi^u)(x)(B\chi^v)(1-x)=(-1)^v A(x)B(1-x)
+ \qquad (u,v\in\{0,1\}).
+\end{equation}
+Combine the coefficients of pairs in the same four-element orbit using
+this sign. After discarding zero coefficients, write $b_j$ for the
+coefficients on the $k\le K$ remaining representatives $(A_j,B_j)$.
+Away from $0,1$ the indicator of $D_-$ is
+$(1+\chi(x))(1-\chi(1-x))/4$. Thus on the full field the extension by
+zero of the weighted indicator is
+\begin{equation}\label{eq:expansion}
+ \ind_{D_-}w=\sum_{A,B\in\X} c_{A,B} A(x)B(1-x),\qquad
+ c_{A_j\chi^u,B_j\chi^v}=\frac{(-1)^v b_j}{4},
+\end{equation}
+where the other coefficients vanish. The products vanish at both
+endpoints by the convention at zero. The four-term arrays are disjoint,
+so
+\begin{equation}\label{eq:mask}
+ c_{A\chi,B}=c_{A,B},\qquad c_{A,B\chi}=-c_{A,B},\qquad
+ A_c:=\sum_{A,B}|c_{A,B}|=\sum_{j=1}^k |b_j|.
+\end{equation}
+We will bound this last quantity after combining terms. An initial
+list could contain arbitrarily large pairs of cancelling coefficients.
+
+For clarity, a direct Gram matrix calculation shows that the restricted
+products $\phi_j(x)=A_j(x)B_j(1-x)$ on distinct orbits are linearly
+independent whenever $k<1+(q-1)/(4t)$. Their squared norms for counting
+measure on $D_-$ are $(q-1)/4$. For $i\ne j$ put
+$U=A_i\overline{A_j}$ and $V=B_i\overline{B_j}$. The inner product is
+$\frac14\sum_{u,v=0}^1(-1)^v J(U\chi^u,V\chi^v)$. None of the four
+terms is $J(\one,\one)$ by distinctness of the orbits. Thus the inner
+product has modulus at most $t$, and
+\[
+ \norm{{\textstyle\sum_j b_j\phi_j}}_2^2
+ \ge\left(\frac{q-1}{4}-(k-1)t\right)\sum_j|b_j|^2
+\]
+by $2|b_i b_j|\le |b_i|^2+|b_j|^2$. The estimates below apply directly
+to the chosen representation without invoking uniqueness.
+
+\subsection{The exceptional frequencies}
+
+For either lift $\alpha$ of $\eta$,
+\begin{equation}\label{eq:exact}
+ \widehat f(\eta)=1+\frac1t\sum_{A,B}c_{A,B}J(\alpha A,B).
+\end{equation}
+The indicator of $Q$ is already present in \eqref{eq:expansion}, so
+there is no further factor of $1/2$. The only possible Jacobi sum of
+size $q-2$ occurs at $(A,B)=(\alpha^{-1},\one)$. For all $\alpha$,
+\begin{equation}\label{eq:exception}
+ \left|\widehat f(\alpha|_Q)-1-\frac{q-2}{t}c_{\alpha^{-1},\one}\right|
+ \le A_c.
+\end{equation}
+In particular, the leading coefficient for $F(f)$ is
+$c_*:=c_{\one,\one}=c_{\chi,\one}$.
+
+For every nonzero $c_{A,B}$ with $B\ne\one$, draw a directed edge
+$e=(A,AB)$. Its endpoints are distinct and determine $(A,B)$ uniquely.
+Take as vertices all the endpoints and the two characters $\one,\chi$.
+The character $A$ from a nonzero $c_{A,\one}$ already occurs through
+$c_{A,\chi}$ by \eqref{eq:mask}. One orbit uses at most the four
+vertices $A_j,A_j\chi,A_jB_j,A_jB_j\chi$. Hence the edge set $E$ and
+vertex set $V$ satisfy
+\begin{equation}\label{eq:size}
+ L:=|E|\le4k\le4K,\qquad v:=|V|\le4k+2\le4K+2.
+\end{equation}
+The set $V$ is stable under multiplication by $\chi$. The common set
+\[
+ \G=\X\setminus\{T^{-1}:T\in V\}
+\]
+therefore omits exactly $v$ lifts, or $v/2$ frequencies on $Q$,
+including the trivial frequency.
+
+\subsection{The sampled polynomial}
+
+For $\alpha\in\G$ put $Z_T(\alpha)=g(\alpha T)/t$ for $T\in V$.
+These coordinates have modulus one. For each edge, \eqref{eq:jacobi}
+gives
+\[
+ \frac1tJ(\alpha A,B)=\frac{g(B)}t Z_A(\alpha)\overline{Z_{AB}(\alpha)}.
+\]
+The terms with $B=\one$ have $J(\alpha A,\one)=-1$ whenever they occur.
+On the torus $\T^V$, where $\T$ is the complex unit circle, put
+\begin{align}
+ U_{(i,j)}(z)&=z_i\overline{z_j},\qquad
+ C_{(A,AB)}=c_{A,B}\,g(B)/t,\nonumber\\
+ P(z)&=p_0+\sum_{e\in E}C_eU_e(z),\qquad
+ p_0=1-B_c/t,\qquad B_c=\sum_A c_{A,\one}.\label{eq:poly}
+\end{align}
+Our positivity input is precisely
+\begin{equation}\label{eq:positive}
+ P(Z(\alpha))=\widehat f(\alpha|_Q)\ge0\qquad(\alpha\in\G).
+\end{equation}
+No reality or positivity of $P$ elsewhere is required. Write
+\[
+ S=\sum_e |C_e|,\qquad D=\left(\sum_e |C_e|^2\right)^{1/2}.
+\]
+Since $\sum_A |c_{A,\one}|=\sum_A |c_{A,\chi}|\le S$, we have
+\begin{equation}\label{eq:norm}
+ |B_c|\le S,\qquad A_c\le2S,\qquad S\le\sqrt L\,D\le2\sqrt K\,D.
+\end{equation}
+Thus the same coefficients that control the nonconstant part of $P$
+also control the scalar term and the remainder in \eqref{eq:exception}.
+
+\section{Controlling the coefficients}\label{sec:moments}
+
+Write $\Eg$ for the uniform average over $\alpha\in\G$ after substituting
+$z=Z(\alpha)$, and $\Eh$ for integration against product Haar probability
+measure on $\T^V$. We first compare these averages on individual
+monomials. This allows the full graph to grow with $q$.
+
+\subsection{The external estimate}
+
+We use Katz \cite[\S9.4 and Theorem~9.6, pp.~159--161]{Katz} in the
+following normalization. Let $T_1,\ldots,T_s$ be distinct multiplicative
+characters, possibly including $\one$, where $1\le s<q-1$.
+Let $\alpha$ be uniform over $\X\setminus\{T_i^{-1}:1\le i\le s\}$.
+Each allowed $\alpha$ is counted once, including when two points on the
+torus coincide. For any nonzero $a\in\mathbb Z^s$ put
+\[
+ h(a)=\max\left\{\sum_{a_i>0}a_i,\ \sum_{a_i<0}(-a_i)\right\}.
+\]
+Then
+\begin{equation}\label{eq:katz}
+ \left|\E_\alpha\prod_{i=1}^s
+       \left(\frac{g(\alpha T_i)}t\right)^{a_i}\right|
+ \le\frac{h(a)}t+\frac{2s}{q-1}.
+\end{equation}
+This explicit estimate permits the characters and the integer exponents
+to vary with the field. The degree will grow in Section~\ref{sec:test}.
+
+\begin{lem}\label{lem:transfer}
+For a Laurent monomial $z^a$ with at most six nonzero exponents after
+collection, the two averages agree if $a=0$. Otherwise
+\[
+ \left|\Eg z^a-\Eh z^a\right|\le\frac{h(a)+1}{t}.
+\]
+\end{lem}
+\begin{proof}
+If $a=0$ both averages are one. Otherwise $\Eh z^a=0$. Write
+$I=\supp a$, $s=|I|$, and first average on
+$\G_I=\X\setminus\{T^{-1}:T\in I\}$. The collected monomial has modulus
+one there. Passing to $\G$ removes $v-s$ points. By writing the original
+average as a convex combination of the retained and deleted averages,
+the change is at most $2(v-s)/(q-1-s)$. By \eqref{eq:katz}, the errors
+in addition to $h(a)/t$ are at most
+\[
+ \frac{2s}{q-1}+\frac{2(v-s)}{q-1-s}
+ \le\frac{2v}{t^2-7}\le\frac1t,
+\]
+using $v\le4K+2\le t/250+2$ and $t\ge1000$.
+\end{proof}
+
+\subsection{Extracting one edge at a time}
+
+\begin{lem}\label{lem:first}
+Under the assumptions of Theorem~\ref{thm:main},
+\[
+ S\le8K,\qquad |p_0|\le2,\qquad 0\le\Eg P\le2.
+\]
+\end{lem}
+\begin{proof}
+Distinct directed edges have distinct nonzero exponent vectors.
+By Haar orthogonality and Lemma~\ref{lem:transfer},
+\[
+ |\Eg U_e|\le2/t,\qquad
+ |\Eg(U_e\overline{U_{e'}})-\ind_{\{e=e'\}}|\le3/t.
+\]
+These comparisons use at most four vertices, including for edges that
+intersect or reverse one another. From \eqref{eq:poly} and \eqref{eq:norm},
+\begin{align*}
+ |\Eg P-1|&\le3S/t,\\
+ |\Eg(P\overline{U_e})-C_e|
+ &\le2|p_0|/t+3S/t\le 2/t+2S/t^2+3S/t.
+\end{align*}
+Positivity \eqref{eq:positive} gives
+$|\Eg(P\overline{U_e})|\le\Eg P$. Thus
+$|C_e|\le1+2/t+7S/t$, and summing over the edges yields
+\[
+ S\le4K(1+2/t)+28KS/t.
+\]
+Since $28K/t\le0.028$, this gives $S\le8K$. The bounds on $p_0$ and
+$\Eg P$ follow from $|p_0-1|\le S/t$ and the first display of errors.
+\end{proof}
+
+\subsection{The third moment and triangles}
+
+\begin{lem}\label{lem:third}
+With $W=W(K,t)$ as in Theorem~\ref{thm:main},
+\[
+ S\le1200W,\qquad A_c\le2400W.
+\]
+\end{lem}
+\begin{proof}
+Haar orthogonality gives $\Eh|P|^2=|p_0|^2+D^2$. Each monomial of
+$|P|^2$ has $h\le2$ and uses at most four vertices. Its expansion before
+collecting terms has total absolute coefficient sum at most $(2+S)^2$.
+Lemma~\ref{lem:transfer} and sampled reality give
+\begin{equation}\label{eq:second}
+ \Eg P^2\ge D^2-\frac3t(2+S)^2.
+\end{equation}
+
+For the third moment use $P^2\overline P$, equal to $P^3$ on the sample.
+Let $M=(m_{ij})_{i,j\in V}$ have entries $m_{ij}=|C_{(i,j)}|$ on the
+edges and zero elsewhere. Its Frobenius norm is $D$. In the Haar
+integral, a product of three nonconstant factors can survive only when
+the three directed edges, with the conjugated one reversed, have balanced
+in- and out-degrees. Following edges decomposes any such graph into
+directed cycles. With three edges and no loops, the only possibility
+is a triangle. Thus the two unconjugated edges concatenate, in one
+order or the other, to the original third edge. Their total contribution
+in absolute value is bounded by
+\[
+ 2\sum_{i,j,k}m_{ij}m_{jk}m_{ik}
+ =2\langle M^2,M\rangle_F
+ \le2\norm{M^2}_F\norm M_F\le2D^3.
+\]
+The final inequality follows by applying Cauchy--Schwarz to each row
+and column in the matrix product and summing the squares.
+
+Terms with one edge integrate to zero. Each of the three choices of
+scalar factor in a two-edge term costs at most $|p_0|D^2$. An edge
+and a conjugated edge must agree, and two unconjugated edges must be
+reversals, for which $\sum_{i,j}m_{ij}m_{ji}\le D^2$. Consequently
+\[
+ |\Eh(P^2\overline P)|\le |p_0|^3+3|p_0|D^2+2D^3.
+\]
+The monomials now have $h\le3$ and involve at most six vertices.
+Lemma~\ref{lem:transfer} gives
+\begin{equation}\label{eq:third}
+ \Eg P^3\le8+6D^2+2D^3+\frac4t(2+S)^3.
+\end{equation}
+
+Suppose first that $D\ge1$. Then $2+S\le4\sqrt K\,D$ by
+\eqref{eq:norm}. Inserting this into \eqref{eq:second} and
+\eqref{eq:third} gives
+\[
+ \Eg P^2\ge(1-48K/t)D^2\ge0.95D^2,\qquad
+ \Eg P^3\le(16+256K^{3/2}/t)D^3.
+\]
+On the sample, Cauchy--Schwarz applied to $P^{1/2}$ and $P^{3/2}$ gives
+$(\Eg P^2)^2\le(\Eg P)(\Eg P^3)$. Since $\Eg P\le2$, division by $D^3$
+yields
+\[
+ D\le\frac{2}{0.95^2}(16+256K^{3/2}/t)
+ \le40+600K^{3/2}/t.
+\]
+This last bound also holds for $D<1$. Hence $S\le2\sqrt K\,D\le
+80\sqrt K+1200K^2/t$. Combining with Lemma~\ref{lem:first} and
+$A_c\le2S$ proves the result.
+\end{proof}
+
+\section{A positive test for the mass}\label{sec:test}
+
+Let $R(z)=z_{\one}\overline{z_\chi}$. By \eqref{eq:mask} the two
+coefficients $c_{\one,\chi}$ and $c_{\chi,\chi}$ are both $-c_*$.
+The corresponding terms of $P$ are
+\begin{equation}\label{eq:ratio}
+ -\gamma c_*(R+\overline R).
+\end{equation}
+An absent coefficient is zero. This identity ties the
+exceptional term of \eqref{eq:exception} to the values of $P$ at
+nonexceptional frequencies.
+
+\begin{lem}\label{lem:test}
+For every integer $N\ge1$,
+\begin{equation}\label{eq:constraint}
+ 2\Real(c_*)\cos\frac{\pi}{N+2}
+ \le1+\frac St+\frac{(2+S)(N+1)(N+2)}t.
+\end{equation}
+\end{lem}
+\begin{proof}
+Let $\theta=\pi/(N+2)$, and define a nonnegative kernel on $\T$ by
+\[
+ a_j=\sqrt{\frac2{N+2}}\sin((j+1)\theta)\quad(0\le j\le N),
+ \qquad
+ K_N(u)=\left|\sum_{j=0}^N a_j u^j\right|^2
+       =\sum_{\ell=-N}^N k_\ell u^\ell.
+\]
+The sum $\sum_{r=1}^{N+1}\cos(2r\theta)=-1$ follows from the geometric
+series. Hence $2\sin^2 x=1-\cos(2x)$ gives $k_0=\sum_j a_j^2=1$.
+With $a_{-1}=a_{N+1}=0$, the recurrence
+$a_{j-1}+a_{j+1}=2\cos\theta\,a_j$, multiplied by $a_j$ and summed,
+gives $k_1=k_{-1}=\cos\theta$. Since the $a_j$ are nonnegative, so are
+the $k_\ell$, and
+\[
+ \sum_\ell |k_\ell|=\left(\sum_j a_j\right)^2\le N+1.
+\]
+
+By \eqref{eq:positive}, $\Eg[P K_N(\gamma R)]\ge0$.
+In the Haar integral of this product, a term $U_{(i,j)} R^\ell$ can
+survive only if
+\[
+ \mathbf e_i-\mathbf e_j+\ell(\mathbf e_{\one}-\mathbf e_\chi)=0,
+\]
+where $\mathbf e_i$ are the coordinate vectors. As $i\ne j$, the only
+possibilities for $(i,j,\ell)$ are $(\one,\chi,-1)$ and $(\chi,\one,1)$.
+From \eqref{eq:ratio} and $\gamma^2=1$ we obtain
+\[
+ \Eh[P K_N(\gamma R)]=1-B_c/t-2c_*\cos\theta.
+\]
+Every monomial in the product uses at most four vertices and has
+$h\le N+1$. Its full expansion has absolute coefficient sum at most
+$(2+S)(N+1)$. Thus Lemma~\ref{lem:transfer} bounds the difference of
+the sampled and Haar averages by $(2+S)(N+1)(N+2)/t$. Taking real parts
+and using $|B_c|\le S$ proves \eqref{eq:constraint}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Proposition~\ref{prop:benchmark} gives the lower bound. For the upper
+bound put $W=W(K,t)$, $x=(t/W)^{1/4}$ and $N=\lfloor x\rfloor$.
+Since $1\le W\le K\le t/1000$, we have $N\ge1$ and, with
+$\theta=\pi/(N+2)$,
+\[
+ (N+1)(N+2)\le6x^2,\qquad \cos\theta\ge\tfrac12,\qquad
+ 1-\cos\theta\le\frac{\pi^2}{2x^2}.
+\]
+By Lemma~\ref{lem:third}, $S\le1200W$ and $2+S\le1202W$. The two
+error terms on the right of \eqref{eq:constraint} sum to at most
+\[
+ 1200\,W/t+7212\sqrt{W/t}\le8412\sqrt{W/t}.
+\]
+Subtracting $\cos\theta$ from both sides and dividing by $2\cos\theta$
+gives $\Real(c_*)\le1/2+8420\sqrt{W/t}$. Returning to the trivial lift
+in \eqref{eq:exception}, we obtain
+\begin{align*}
+ F(f)&\le 1+\frac{q-2}{t}\Real(c_*)+A_c\\
+ &\le H+\tfrac12+8420\sqrt{tW}+2400W
+ \le H+12000\sqrt{tW}.
+\end{align*}
+Since $1\le W\le t$, the last inequality holds for every permitted
+representation.
+\end{proof}
+
+For the coarser bound $H+12000\sqrt{Kt}$ alone, take $W=K$ in this
+last argument and use $S\le8K$ from Lemma~\ref{lem:first}. This proof
+omits the cubic moment entirely. For the refined bound the two regimes
+within the stated finite range are
+\begin{equation}\label{eq:regimes}
+ \MK(q)-H=
+ \begin{cases}
+ O(K^{1/4}t^{1/2}), &1\le K\le\min(t^{2/3},t/1000),\\
+ O(K),&t^{2/3}\le K\le t/1000.
+ \end{cases}
+\end{equation}
+Indeed, $\sqrt K$ and $K^2/t$ exchange order at $K=t^{2/3}$. All
+implied constants in \eqref{eq:regimes} are absolute.
+
+\section{Consequences and limits}\label{sec:applications}
+
+\subsection{Ordinary characters and joint alphabets}
+
+An extension of $w$ to $Q$ supported on $K$ ordinary Fourier characters
+gives a representation with $K$ pairs by lifting the characters and
+taking every $B_j=\one$. Hence \eqref{eq:cost} applies to the shortest
+such extension, even when its values away from $D_-$ are complex.
+
+For an even divisor $m$ of $q-1$, fix a character $\rho$ of order $m$.
+Consider weights on $D_-$ that depend only on the two labels
+\[
+ (u,v)=(\rho(x),\rho(1-x)).
+\]
+Let $M_m^{\mathrm{joint}}(q)$ be the maximum mass of feasible minus
+rows with this restriction. A different generator of the same character
+subgroup permutes the labels, so the maximum depends only on $m$ and $q$.
+
+\begin{cor}\label{cor:joint}
+If $m^2/4\le t/1000$, then
+\[
+ 0\le M_m^{\mathrm{joint}}(q)-H
+ \le 12000\sqrt{mt/2+m^4/16}.
+\]
+In particular, $m=o(q^{1/4})$ gives
+$M_m^{\mathrm{joint}}(q)=(1/2+o(1))\sqrt q$.
+For any $m$, a fixed mass gain as in \eqref{eq:cost} requires
+$m\ge 2\sqrt{c_\delta}\,q^{1/4}$.
+\end{cor}
+\begin{proof}
+Write $d=m/2$. Since $\rho^d=\chi$, the labels satisfy
+$u^d=1$ and $v^d=-1$. Choose $v_0$ with $v_0^d=-1$. Then
+$(u,v/v_0)$ belongs to $\mu_d^2$, where $\mu_d$ denotes the $d$th
+roots of unity. Some admissible pairs may never occur. Extend the
+weights arbitrarily to these missing cells. Fourier expansion on
+$\mu_d^2$, absorbing the powers of $v_0$ into the coefficients, gives
+\[
+ w(x)=\sum_{0\le a,b<d} b_{ab}\,\rho^a(x)\rho^b(1-x)
+ \qquad(x\in D_-).
+\]
+Thus $\dmin(f)\le d^2$. The constant weight is available, and for
+$K=d^2$ we have $tW(K,t)\le t\sqrt K+K^2=mt/2+m^4/16$.
+Theorem~\ref{thm:main} gives the first two claims. The last follows
+directly from Corollary~\ref{cor:cost}.
+\end{proof}
+
+\subsection{The size of a saving}
+
+For $1\le K\le t/1000$, the improvement in the best certificate available
+from this family satisfies
+\begin{align*}
+ 0\le t-1-\frac{n}{\MK(q)}
+ &= \frac{n(\MK(q)-H)}{H\MK(q)} \\
+ &\le \frac{t-1}{H}\,12000\sqrt{tW(K,t)}
+ \le 24000\sqrt{tW(K,t)}.
+\end{align*}
+Thus \eqref{eq:regimes} also bounds the additive saving in the upper
+certificate, with a change of absolute constants.
+
+For a small fixed fractional gain the refined estimate gives a stronger
+dependence on $\delta$ than \eqref{eq:cost} once $q$ is sufficiently large.
+Indeed, take $K=\dmin(f)$ for a row with $F(f)\ge(1+\delta)H$. If
+$K\le t/1000$, then
+\[
+ \frac{\delta^2}{4\cdot12000^2}
+ \le \frac{W(K,t)}t \le \frac{\sqrt K}t + \frac{K^2}{t^2}.
+\]
+Here $\sqrt K/t\le 1/\sqrt{1000t}$, which is at most half the left
+side for sufficiently large $q$ depending on $\delta$. Including also
+the case $K>t/1000$, we obtain
+\[
+ \dmin(f)\ge
+ \min\left\{\frac1{1000},\frac{\delta}{2\sqrt2\cdot12000}\right\}\sqrt q.
+\]
+This asymptotic estimate holds on any sequence of fields admitting the
+stated fixed gain.
+
+\subsection{What happens at square-root support?}
+
+For $K\ge1$ with $K=o(t)$, the bound on $S$ is $o(t)$. The mass
+remainder in \eqref{eq:exception} is then $o(t)$, and one can take
+$N\to\infty$ slowly enough that the error in \eqref{eq:constraint}
+vanishes. At $K$ a small fixed multiple of $t$, the term $K^2/t$ in
+Lemma~\ref{lem:third} is already of order $t$. It comes from the
+absolute error in the sampled cubic moment \eqref{eq:third}.
+The present estimates then allow $S$ of order $t$, even though
+$\G$ still contains almost every lift. At this density the argument
+would need a better coefficient bound or cancellation in the errors.
+
+Whether order-$\sqrt q$ support suffices for a fixed gain on any
+sequence of nonsquare fields remains unanswered here. At square orders
+even unrestricted rows have exactly the benchmark mass. The sparsity
+bound gives no improvement to the unrestricted theta estimate at prime
+orders and leaves the limit in \cite{Random} unresolved.
+
+\paragraph{Research and drafting.}
+AI systems contributed to the mathematical arguments, their preliminary
+review and the preparation of this working draft. Human review is
+pending. The proof uses Katz's theorem as a published input and requires
+no numerical computation.
+
+\paragraph{License.}
+\textcopyright\ 2026 Yuwei Lyu. This
+\href{https://github.com/lyw-ops/paley-fourier-barriers}{paper and its \LaTeX{} source}
+are available under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC~BY~4.0}.
+Third-party material retains its own terms.
+
+\begin{thebibliography}{9}
+\bibitem{Random}
+A.~S. Bandeira, D.~Dmitriev, K.~Lucca, P.~Nizi\'c-Nikolac and
+A.~R\"odder, \emph{Randomstrasse101: Open Problems of 2025}, 2026,
+\href{https://arxiv.org/abs/2603.29571v1}{arXiv:2603.29571v1}.
+See \href{https://randomstrasse101.math.ethz.ch/posts/PaleyGraph/}{Conjecture~26}.
+
+\bibitem{Katz}
+N.~M. Katz, \emph{Gauss Sums, Kloosterman Sums, and Monodromy Groups},
+Annals of Mathematics Studies, vol.~116, Princeton University Press,
+1988. \href{https://web.math.princeton.edu/~nmk/Katz-GKM.pdf}{Author's scan},
+\S9.4 and Theorem~9.6.
+
+\bibitem{Lovasz}
+L.~Lov\'asz, \href{https://doi.org/10.1109/TIT.1979.1055985}{On the
+Shannon capacity of a graph}, \emph{IEEE Trans. Inform. Theory}
+\textbf{25} (1979), 1--7.
+
+\bibitem{MMP}
+M.~Magsino, D.~G. Mixon and H.~Parshall,
+\emph{Linear programming bounds for cliques in Paley graphs}, 2019,
+\href{https://arxiv.org/abs/1907.05971}{arXiv:1907.05971}.
+\end{thebibliography}
+\end{document}
