@@ -6,6 +6,13 @@ authors:
     given-names: Yuwei
 repository-code: "https://github.com/lyw-ops/paley-fourier-barriers"
 license-url: "https://github.com/lyw-ops/paley-fourier-barriers/blob/main/LICENSE"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25588306
+    description: "Zenodo record of the working draft PDF, 22 December 2026"
+  - type: url
+    value: "https://github.com/lyw-ops/paley-fourier-barriers/blob/3f6c2d2a91e572b2c69e618ad76729ddccaae89e/paper/main.pdf"
+    description: "The same PDF in this repository at revision 3f6c2d2"
 preferred-citation:
   type: unpublished
   title: "Sparsity Barriers for Fourier Certificates of Localized Paley Graphs"
@@ -13,7 +20,9 @@ preferred-citation:
     - family-names: Lyu
       given-names: Yuwei
   year: 2026
+  month: 12
+  doi: 10.5281/zenodo.25588306
   notes: "Working draft, 22 December 2026"
   license: CC-BY-4.0
-  url: "https://github.com/lyw-ops/paley-fourier-barriers/blob/3f6c2d2a91e572b2c69e618ad76729ddccaae89e/paper/main.pdf"
+  url: "https://doi.org/10.5281/zenodo.25588306"
   repository-code: "https://github.com/lyw-ops/paley-fourier-barriers"

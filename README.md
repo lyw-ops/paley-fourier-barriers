@@ -2,7 +2,7 @@
 
 **Yuwei Lyu** · Working draft · 22 December 2026
 
-[Read the paper](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Provenance and review scope](PROVENANCE.md) · [How to cite](#how-to-cite) · [License](#license)
+[Read the paper](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Provenance and review scope](PROVENANCE.md) · [How to cite](#how-to-cite) · [DOI 10.5281/zenodo.25588306](https://doi.org/10.5281/zenodo.25588306) · [License](#license)
 
 How many pairs of multiplicative characters does it take to improve the elementary upper bound on the Lovász theta number of the complement of a Paley neighborhood? A fixed fractional saving requires **at least a constant times $\sqrt q$ character pairs**, even when the characters have arbitrary order and change with the field.
 
@@ -52,17 +52,22 @@ AI systems contributed to the mathematics, preliminary review and writing. Human
 
 ## How to cite
 
-Yuwei Lyu. *Sparsity Barriers for Fourier Certificates of Localized Paley Graphs*. [Working draft, 22 December 2026](https://github.com/lyw-ops/paley-fourier-barriers/blob/3f6c2d2a91e572b2c69e618ad76729ddccaae89e/paper/main.pdf).
+Yuwei Lyu. *Sparsity Barriers for Fourier Certificates of Localized Paley Graphs*. [Working draft, 22 December 2026](https://github.com/lyw-ops/paley-fourier-barriers/blob/3f6c2d2a91e572b2c69e618ad76729ddccaae89e/paper/main.pdf). Zenodo. [doi:10.5281/zenodo.25588306](https://doi.org/10.5281/zenodo.25588306).
+
+The DOI identifies this version. The Zenodo record holds the same PDF as [this repository](https://github.com/lyw-ops/paley-fourier-barriers/blob/3f6c2d2a91e572b2c69e618ad76729ddccaae89e/paper/main.pdf), byte for byte.
 
 [BibTeX](CITATION.bib) · [Citation metadata](CITATION.cff)
 
 ```bibtex
-@unpublished{lyu2026fourier,
+@misc{lyu2026fourier,
   author = {Lyu, Yuwei},
   title = {Sparsity Barriers for {Fourier} Certificates of Localized {Paley} Graphs},
   year = {2026},
-  note = {Working draft, 22 December},
-  url = {https://github.com/lyw-ops/paley-fourier-barriers/blob/3f6c2d2a91e572b2c69e618ad76729ddccaae89e/paper/main.pdf}
+  month = dec,
+  publisher = {Zenodo},
+  note = {Preprint, working draft, 22 December 2026},
+  doi = {10.5281/zenodo.25588306},
+  url = {https://doi.org/10.5281/zenodo.25588306}
 }
 ```
 
