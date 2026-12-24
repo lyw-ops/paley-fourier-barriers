@@ -1,8 +1,10 @@
 # Sparsity Barriers for Fourier Certificates of Localized Paley Graphs
 
-**Yuwei Lyu** · Working draft · 22 December 2026
+**Yuwei Lyu** · Working draft · 22 December 2026 · revised 24 December 2026
 
 [Read the paper](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Provenance and review scope](PROVENANCE.md) · [How to cite](#how-to-cite) · [DOI 10.5281/zenodo.25588306](https://doi.org/10.5281/zenodo.25588306) · [License](#license)
+
+**Revision of 24 December 2026.** The [paper](paper/main.pdf) in this repository is a revised draft. It adds a section on earlier work, relates the benchmark to the ratio bound of the companion draft on Hoffman strictness, and states the numerical range of the theorem. The theorems and their proofs are unchanged. The DOI and the citation below identify the version of 22 December 2026. A separate AI review checked the changes and found no mathematical error. Human review is pending.
 
 How many pairs of multiplicative characters does it take to improve the elementary upper bound on the Lovász theta number of the complement of a Paley neighborhood? A fixed fractional saving requires **at least a constant times $\sqrt q$ character pairs**, even when the characters have arbitrary order and change with the field.
 
@@ -54,7 +56,7 @@ AI systems contributed to the mathematics, preliminary review and writing. Human
 
 Yuwei Lyu. *Sparsity Barriers for Fourier Certificates of Localized Paley Graphs*. [Working draft, 22 December 2026](https://github.com/lyw-ops/paley-fourier-barriers/blob/3f6c2d2a91e572b2c69e618ad76729ddccaae89e/paper/main.pdf). Zenodo. [doi:10.5281/zenodo.25588306](https://doi.org/10.5281/zenodo.25588306).
 
-The DOI identifies this version. The Zenodo record holds the same PDF as [this repository](https://github.com/lyw-ops/paley-fourier-barriers/blob/3f6c2d2a91e572b2c69e618ad76729ddccaae89e/paper/main.pdf), byte for byte.
+The DOI identifies the version of 22 December 2026. The Zenodo record holds the same PDF as [revision `3f6c2d2` of this repository](https://github.com/lyw-ops/paley-fourier-barriers/blob/3f6c2d2a91e572b2c69e618ad76729ddccaae89e/paper/main.pdf), byte for byte.
 
 [BibTeX](CITATION.bib) · [Citation metadata](CITATION.cff)
 

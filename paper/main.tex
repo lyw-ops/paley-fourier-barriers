@@ -11,7 +11,7 @@
 \definecolor{ink}{HTML}{184B64}
 \usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
  pdftitle={Sparsity Barriers for Fourier Certificates of Localized Paley Graphs},
- pdfauthor={Yuwei Lyu},pdfsubject={Working draft, 22 December 2026}]{hyperref}
+ pdfauthor={Yuwei Lyu},pdfsubject={Working draft, 24 December 2026}]{hyperref}
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\small\color{ink}\textsc{Fourier certificates for localized Paley graphs}}
@@ -51,9 +51,9 @@
 {\Large\bfseries Sparsity Barriers for Fourier Certificates\\[3pt]
 of Localized Paley Graphs\par}
 \medskip
-{\large Yuwei Lyu\par}
+{\large\href{https://github.com/lyw-ops}{Yuwei Lyu}\par}
 \smallskip
-{\small\color{ink}\textsc{Working draft}\quad 22 December 2026}
+{\small\color{ink}\textsc{Working draft}\quad 24 December 2026}
 \end{center}
 
 \begin{abstract}
@@ -131,8 +131,14 @@ The last equality uses the disjoint supports away from $1$. Thus a minus
 row of positive mass certifies $\vartheta(\overline{L_q})\le n/F(f)$.
 A constant weight on $D_-$ gives mass $H$ and certificate $n/H=t-1$.
 We call $H$ the Hoffman benchmark throughout. It comes from a uniform
-spectral estimate, and optimizing the constant weight separately at each
-field can give a different value.
+spectral estimate. Optimizing the constant weight separately at each
+field gives instead the ratio bound computed from the actual least
+eigenvalue of $\overline{L_q}$. A companion draft \cite{Hoffman} shows
+that this ratio bound is strictly larger than $\vartheta(\overline{L_p})$
+at every prime $p\equiv1\pmod4$ with $p\ge13$ and equal to it at every
+odd square order.
+That draft writes $G_q$ for $L_q$ and $\theta_+(q)$ for
+$\vartheta(\overline{L_q})$.
 
 \subsection{Minimum pair support}
 
@@ -202,6 +208,34 @@ the best upper certificate $n/\MK(q)$ in this class, divided by
 $\sqrt n$, tends to $\sqrt2$. This is a limitation on a class of
 certificates. Because $\MK(q)\le\vartheta(L_q)$, it gives no corresponding
 lower bound on $\vartheta(\overline{L_q})$.
+
+The numerical constants are not optimized. The integer range
+$1\le K\le t/1000$ is nonempty only when $q\ge10^6$, and $c_\delta\le\delta^2/(5.76\cdot10^8)$.
+
+\subsection{Relation to earlier work}
+
+For primes $p\equiv1\pmod4$, Hanson and Petridis \cite[Corollary~1.5]{HP} proved
+that a clique of size $m$ in $P_p$ satisfies $m(m-1)\le(p-1)/2$.
+Magsino, Mixon and Parshall \cite{MMP} observed that the neighborhood
+graph is circulant and reduced ordinary theta and its Schrijver
+strengthening to linear programs. They compared
+$1+\vartheta(\overline{L_p})$ and its strengthened analogue numerically
+with the Hanson--Petridis bound. The two row programs above use the
+same circulant reduction. Kunisky \cite{Kunisky23} studies the spectra
+of such localizations with a view to improved clique bounds, and has
+since announced \cite{Kunisky26} that $\omega(P_p)<0.583\sqrt p$ for
+all sufficiently large primes $p\equiv1\pmod4$. Since
+$\omega(P_p)-1\le\vartheta(\overline{L_p})$, this improvement of the
+clique bound does not by itself improve the upper bound on theta.
+
+The companion draft \cite{Hoffman} proves the equivalent unrestricted
+equality $\vartheta(\overline{L_{r^2}})=r-1$ and compares theta with the
+ratio bound at each fixed order. Proposition~\ref{prop:benchmark} adds
+that a single character pair attains the optimal minus-row mass at
+square orders. Here we ask how much
+structure a certificate needs before it can improve the benchmark by a
+fixed fraction. Katz's estimate is the only external input to
+Theorem~\ref{thm:main}. We make no priority claim.
 
 \subsection{Idea of the proof}
 
@@ -747,7 +781,7 @@ would need a better coefficient bound or cancellation in the errors.
 
 Whether order-$\sqrt q$ support suffices for a fixed gain on any
 sequence of nonsquare fields remains unanswered here. At square orders
-even unrestricted rows have exactly the benchmark mass. The sparsity
+the maximum mass over all feasible minus rows is exactly the benchmark $H$. The sparsity
 bound gives no improvement to the unrestricted theta estimate at prime
 orders and leaves the limit in \cite{Random} unresolved.
 
@@ -771,16 +805,38 @@ A.~R\"odder, \emph{Randomstrasse101: Open Problems of 2025}, 2026,
 \href{https://arxiv.org/abs/2603.29571v1}{arXiv:2603.29571v1}.
 See \href{https://randomstrasse101.math.ethz.ch/posts/PaleyGraph/}{Conjecture~26}.
 
+\bibitem{HP}
+B.~Hanson and G.~Petridis,
+\href{https://doi.org/10.1112/plms.12322}{Refined estimates concerning
+sumsets contained in the roots of unity}, \emph{Proc. Lond. Math. Soc. (3)}
+\textbf{122} (2021), 353--358.
+
 \bibitem{Katz}
 N.~M. Katz, \emph{Gauss Sums, Kloosterman Sums, and Monodromy Groups},
 Annals of Mathematics Studies, vol.~116, Princeton University Press,
 1988. \href{https://web.math.princeton.edu/~nmk/Katz-GKM.pdf}{Author's scan},
 \S9.4 and Theorem~9.6.
 
+\bibitem{Kunisky23}
+D.~Kunisky, \emph{Spectral pseudorandomness and the road to improved
+clique number bounds for Paley graphs}, 2023,
+\href{https://arxiv.org/abs/2303.16475v1}{arXiv:2303.16475v1}.
+
+\bibitem{Kunisky26}
+D.~Kunisky, \emph{The clique number of the Paley graph of sufficiently
+large prime order $p$ is at most $0.583\sqrt p$},
+\href{https://hexagonmath.org/pdf/2612.03978v1}{Hexagon preprint
+\texttt{hexagon:2612.03978v1}}, 18 December 2026.
+
 \bibitem{Lovasz}
 L.~Lov\'asz, \href{https://doi.org/10.1109/TIT.1979.1055985}{On the
 Shannon capacity of a graph}, \emph{IEEE Trans. Inform. Theory}
 \textbf{25} (1979), 1--7.
+
+\bibitem{Hoffman}
+Y.~Lyu, \emph{Strictness of the Hoffman Bound for Theta on Paley
+Neighborhoods}, working draft, 22 December 2026,
+\href{https://doi.org/10.5281/zenodo.25588349}{doi:10.5281/zenodo.25588349}.
 
 \bibitem{MMP}
 M.~Magsino, D.~G. Mixon and H.~Parshall,
